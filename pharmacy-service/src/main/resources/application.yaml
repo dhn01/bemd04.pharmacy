@@ -1,0 +1,24 @@
+spring:
+  application:
+    name: pharmacy-service
+  config:
+    import: "configserver:http://localhost:8888"
+resilience4j:
+  retry:
+    instances:
+      invoiceRetry:
+        max-attempts: 4
+        wait-duration: 2s
+        retry-exceptions:
+          - java.io.IOException
+          - org.springframework.web.client.ResourceAccessException
+        ignore-exceptions:
+          - io.github.resilience4j.ratelimiter.RequestNotPermitted
+          - org.springframework.web.client.HttpClientErrorException
+  ratelimiter:
+    instances:
+      invoiceRL:
+        limit-for-period: 5
+        limit-refresh-period: 10s
+        timeout-duration: 0s
+
