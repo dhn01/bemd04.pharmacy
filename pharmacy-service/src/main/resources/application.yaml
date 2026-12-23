@@ -1,6 +1,13 @@
 spring:
   application:
     name: pharmacy-service
+  kafka:
+    bootstrap-servers:
+      - localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JacksonJsonSerializer
+
   config:
     import: "configserver:http://localhost:8888"
 resilience4j:
@@ -21,4 +28,3 @@ resilience4j:
         limit-for-period: 5
         limit-refresh-period: 10s
         timeout-duration: 0s
-
